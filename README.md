@@ -50,7 +50,7 @@ Admin requests require `Authorization: Bearer ADMIN_SECRET`. Successful player c
 
 ## Use the loader
 
-After `API_URL` is configured, execute `loader.lua` in the supported client runtime, enter a player key, and click **Unlock**. It looks up the current `game.PlaceId`, then fetches only the matching module after authorization. Unsupported games are shown clearly. There is no client-side master key or saved player key.
+After `API_URL` is configured, execute `loader.lua` in the supported client runtime, enter a player key, and click **Unlock**. It looks up the current `game.PlaceId`, then fetches only the matching module after authorization. Unsupported games are shown clearly. There is no client-side master key or saved player key. The key window, game header, and restore button display the LuckHub clover. Compatible runtimes cache the public PNG using `writefile` and load it with `getcustomasset`/`getsynasset`; the L stays visible until the image loads.
 
 When this file is on GitHub and configured, a launcher can fetch the public loader:
 

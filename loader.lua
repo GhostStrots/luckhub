@@ -1,4 +1,63 @@
 -- LuckHub multi-game loader. Set this only after verifying your own deployment.
+-- Shared LuckHub image; the letter stays visible until the image loads.
+local function attachLuckHubLogo(targets, make, connect, override)
+    local images={}
+    for _,target in ipairs(targets) do
+        local image=make("ImageLabel",target.parent,{Name="LuckHubLogo",BackgroundTransparency=1,
+            Position=target.position or UDim2.fromOffset(0,0),Size=target.size or UDim2.fromScale(1,1),
+            ImageTransparency=1,ScaleType=Enum.ScaleType.Fit,ZIndex=target.fallback.ZIndex+1,
+            ImageRectOffset=override and Vector2.zero or Vector2.new(227,148),
+            ImageRectSize=override and Vector2.zero or Vector2.new(800,800)})
+        make("UICorner",image,{CornerRadius=UDim.new(0,8)})
+        local function refresh()
+            if not image.Parent or not target.fallback.Parent then return end
+            local loaded=image.IsLoaded
+            image.ImageTransparency=loaded and 0 or 1
+            target.fallback.TextTransparency=loaded and 1 or 0
+        end
+        connect(image:GetPropertyChangedSignal("IsLoaded"),refresh)
+        images[#images+1]={image=image,refresh=refresh}
+    end
+    task.spawn(function()
+        local ok,asset=pcall(function()
+            if type(override)=="string" and override~="" then return override end
+            local customAsset=getcustomasset or getsynasset
+            if type(customAsset)~="function" or type(writefile)~="function" then return nil end
+            local registry=getgenv and getgenv() or _G
+            if type(registry.LuckHubLogo6292c7d)=="string" then return registry.LuckHubLogo6292c7d end
+            local path="luckhub-logo-6292c7d.png"
+            local function valid(bytes)
+                return type(bytes)=="string" and #bytes>8 and #bytes<=2*1024*1024 and
+                    bytes:sub(1,8)=="\137PNG\13\10\26\10"
+            end
+            local cached=false
+            if type(isfile)=="function" and type(readfile)=="function" and isfile(path) then
+                local readOk,bytes=pcall(readfile,path);cached=readOk and valid(bytes)
+            end
+            if not cached then
+                local url="https://raw.githubusercontent.com/GhostStrots/luckhub/6292c7d6a0ed22499fb153f5235e422e5e22ea52/assets/logo.png"
+                local transport=request or http_request or (http and http.request)
+                local bytes
+                if type(transport)=="function" then
+                    local response=transport({Url=url,Method="GET",Timeout=10})
+                    if type(response)~="table" or response.StatusCode~=200 then return nil end
+                    bytes=response.Body
+                else bytes=game:HttpGet(url) end
+                if not valid(bytes) then return nil end
+                writefile(path,bytes)
+            end
+            local uri=customAsset(path)
+            if type(uri)~="string" or uri=="" then return nil end
+            registry.LuckHubLogo6292c7d=uri
+            return uri
+        end)
+        if not ok or not asset then return end
+        for _,entry in ipairs(images) do
+            if entry.image.Parent then entry.image.Image=asset;entry.refresh() end
+        end
+    end)
+end
+
 local API_URL = "https://luckhub-one.vercel.app/api"
 local env=getgenv and getgenv() or _G
 local Players=game:GetService("Players")
@@ -34,6 +93,7 @@ local header=make("TextButton",panel,{Name="DragHandle",Text="",Size=UDim2.fromO
 local mark=make("Frame",header,{Position=UDim2.fromOffset(16,15),Size=UDim2.fromOffset(28,28),BackgroundColor3=C.mintBg,BorderSizePixel=0})
 round(mark,8)
 local letter=text(mark,"L",0,0,28,28,17,C.mint,true);letter.TextXAlignment=Enum.TextXAlignment.Center
+attachLuckHubLogo({{parent=mark,fallback=letter}},make,connect)
 text(header,"LuckHub",54,10,200,25,18,C.text,true)
 local gameName=text(header,"Game loader",55,35,234,13,10,C.muted)
 local close=make("TextButton",panel,{Name="Close",Text="×",Position=UDim2.fromOffset(352,13),Size=UDim2.fromOffset(32,32),
