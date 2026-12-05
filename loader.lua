@@ -1,5 +1,5 @@
 -- LuckHub multi-game loader. Set this only after verifying your own deployment.
-local API_URL = ""
+local API_URL = "https://luckhub-one.vercel.app/api"
 local env=getgenv and getgenv() or _G
 local Players=game:GetService("Players")
 local UIS=game:GetService("UserInputService")

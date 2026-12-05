@@ -4,6 +4,8 @@ One hub, separate game modules. Currently supports **Guess and Slap** (`10097589
 
 This repository contains a Vercel key API, the public Lua loader, and AES-256-GCM encrypted game files. Raw game source and secrets stay local. Keys and short-lived download sessions are stored in private Vercel Blob so separate Vercel instances share the same state.
 
+Live API: **https://luckhub-one.vercel.app/api**. `luckhub.vercel.app` was already in use.
+
 ## Deploy
 
 1. Import this repository into a **Hobby** Vercel project. Keep paid upgrades disabled. The requested project/domain is `luckhub` / `luckhub.vercel.app`, subject to availability.
@@ -18,9 +20,11 @@ This repository contains a Vercel key API, the public Lua loader, and AES-256-GC
 | `LUCKHUB_NAMESPACE` | `luckhub` for production; use a different namespace/database for previews |
 
 4. Check `https://YOUR-DEPLOYMENT.vercel.app/api` and `?action=games`.
-5. Set `API_URL` in `loader.lua` to that verified deployment's `/api` endpoint. It is deliberately blank until the domain is actually yours, so user keys cannot be sent to an unverified hostname.
+5. Set `API_URL` in `loader.lua` to that verified deployment's `/api` endpoint. The current loader uses the verified `luckhub-one.vercel.app` deployment.
 
 The API route is a native Node.js Vercel function in `api/index.mjs`, using the official `@vercel/blob` SDK. No Luarmor account or separate database provider is required. Hobby has usage limits; the service may stop at those limits. Keep hosting and storage on free plans.
+
+Deploy updates from this project with `npx --yes vercel@68.6.0 deploy --prod --scope luks-plato`. GitHub uploads are separate: automatic Vercel deployments are not connected because Vercel's GitHub integration lacks repository access.
 
 ## Manage keys
 
