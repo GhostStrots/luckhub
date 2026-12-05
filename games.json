@@ -1,0 +1,12 @@
+{
+  "games": [
+    {
+      "id": "guess-and-slap",
+      "name": "Guess and Slap",
+      "version": "2.4",
+      "placeIds": ["100975894126710"],
+      "source": "src/games/guess-and-slap.lua",
+      "artifact": "release/guess-and-slap.enc.json"
+    }
+  ]
+}

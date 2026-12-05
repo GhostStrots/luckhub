@@ -1,0 +1,14 @@
+# Never publish plaintext game source, license keys, or the encryption key.
+src/games/
+.private/
+.env
+.env.*
+!.env.example
+node_modules/
+*.log
+.DS_Store
+backups/
+.vercel/
+.vercel
+.env*
+!.env.example

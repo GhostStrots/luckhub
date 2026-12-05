@@ -1,0 +1,20 @@
+{
+  "name": "luckhub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "vault": "node --env-file-if-exists=.env tools/vault.mjs",
+    "keys": "node --env-file-if-exists=.env tools/keys.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  },
+  "overrides": {
+    "zod": "^4.6.6"
+  }
+}
